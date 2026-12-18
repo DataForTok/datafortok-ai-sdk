@@ -1,10 +1,10 @@
 {
   "name": "@datafortok/ai-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DataForTok tools for the Vercel AI SDK: public TikTok profiles, videos, comments, search and profile videos as JSON for your agents.",
   "license": "MIT",
-  "author": "BSI OÜ <info@datafortok.com> (https://datafortok.com)",
-  "homepage": "https://github.com/DataForTok/datafortok-ai-sdk#readme",
+  "author": "BSI O\u00dc <info@datafortok.com> (https://datafortok.com)",
+  "homepage": "https://datafortok.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DataForTok/datafortok-ai-sdk.git"
