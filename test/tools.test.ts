@@ -3,7 +3,6 @@ import {
   createDataForTokTools,
   DEFAULT_BASE_URL,
   schemas,
-  tiktokComments,
   tiktokProfile,
   tiktokVideo,
 } from "../src/index.js";
@@ -162,18 +161,7 @@ describe("tiktokVideo", () => {
   });
 });
 
-describe("list tools", () => {
-  it("send limit and cursor, drop fields the model left out, and return nextCursor", async () => {
-    const fetch = vi.fn(async () => jsonResponse(200, job({ results: [], resultCount: 0, nextCursor: "c2" })));
-    const output = await exec(tiktokComments({ apiKey: "sk_test_abc", fetch }))(
-      { url: "7000000000000000000", limit: 10, cursor: "c1", postedAfter: undefined },
-      callOptions,
-    );
-    const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
-    expect(JSON.parse(String(init.body))).toEqual({ url: "7000000000000000000", limit: 10, cursor: "c1" });
-    expect(output).toMatchObject({ nextCursor: "c2" });
-  });
-
+describe("list schemas (for the endpoints that come later)", () => {
   it("validate limit between 1 and 100", () => {
     expect(schemas.tiktokSearch.safeParse({ keyword: "sourdough", limit: 101 }).success).toBe(false);
     expect(schemas.tiktokProfileVideos.safeParse({ username: "tiktok", limit: 0 }).success).toBe(false);
@@ -182,23 +170,17 @@ describe("list tools", () => {
 });
 
 describe("createDataForTokTools", () => {
-  it("exposes the five tools with descriptions and shares one client", async () => {
+  it("exposes the profile and video tools with descriptions and shares one client", async () => {
     const fetch = vi.fn(async () => jsonResponse(200, job()));
     const tools = createDataForTokTools({ apiKey: "sk_test_abc", fetch });
-    expect(Object.keys(tools)).toEqual([
-      "tiktokProfile",
-      "tiktokVideo",
-      "tiktokComments",
-      "tiktokSearch",
-      "tiktokProfileVideos",
-    ]);
+    expect(Object.keys(tools)).toEqual(["tiktokProfile", "tiktokVideo"]);
     for (const t of Object.values(tools)) {
       expect(t.description).toMatch(/TikTok/);
       expect(t.description).not.toMatch(/beta|coming soon/i);
     }
     await exec(tools.tiktokProfile)({ username: "tiktok" }, callOptions);
-    await exec(tools.tiktokSearch)({ keyword: "sourdough", limit: 5 }, callOptions);
+    await exec(tools.tiktokVideo)({ url: "7000000000000000000" }, callOptions);
     const paths = fetch.mock.calls.map((call) => new URL(String((call as unknown as [string | URL])[0])).pathname);
-    expect(paths).toEqual(["/v1/tiktok/profile", "/v1/tiktok/search"]);
+    expect(paths).toEqual(["/v1/tiktok/profile", "/v1/tiktok/video"]);
   });
 });

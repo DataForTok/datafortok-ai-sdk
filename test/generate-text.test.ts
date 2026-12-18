@@ -80,7 +80,7 @@ describe("generateText with DataForTok tools", () => {
     // The tools advertise a JSON schema the model can call.
     const tools = model.doGenerateCalls[0]?.tools ?? [];
     expect(tools.map((t) => t.name).sort()).toEqual(
-      ["tiktokComments", "tiktokProfile", "tiktokProfileVideos", "tiktokSearch", "tiktokVideo"].sort(),
+      ["tiktokProfile", "tiktokVideo"].sort(),
     );
   });
 });

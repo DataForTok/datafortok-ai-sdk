@@ -2,15 +2,12 @@
 
 [DataForTok](https://datafortok.com) tools for the [Vercel AI SDK](https://ai-sdk.dev). The TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
 
-Give your model five tools that return public TikTok data as JSON:
+Give your model two tools that return public TikTok data as JSON:
 
 | Tool | What it returns |
 |---|---|
 | `tiktokProfile` | Public profile of a TikTok user: name, bio, avatar and follower, like and video counts. |
 | `tiktokVideo` | One public TikTok video or photo post by URL: caption, author, play, like, comment, share and save counts, duration, cover and media URLs, sound, hashtags, mentions and location. |
-| `tiktokComments` | Top-level comments on a public TikTok video, in TikTok's order: text, author, likes, reply count and whether the creator liked it. |
-| `tiktokSearch` | Public TikTok videos matching a keyword, in TikTok's search order, each with the same fields as a video detail. |
-| `tiktokProfileVideos` | A TikTok user's most recent public videos: pinned videos first, then newest first, each with the same fields as a video detail. |
 
 ## Install
 
@@ -30,7 +27,7 @@ export DATAFORTOK_API_KEY=sk_live_...
 
 ## Use it
 
-All five tools, sharing one client:
+Both tools, sharing one client:
 
 ```ts
 import { generateText, isStepCount } from "ai";
@@ -83,9 +80,8 @@ The key is read when a tool first runs, so creating the tools never throws; a mi
 
 ```ts
 {
-  results: [...],        // one profile or video, or a page of comments or videos
+  results: [...],        // one profile or one video
   unavailable: null,     // or { reason: "not_found" | "private", message } when TikTok has no data
-  nextCursor: null,      // list tools: pass as `cursor` for the next page
   creditsCharged: 4,
 }
 ```

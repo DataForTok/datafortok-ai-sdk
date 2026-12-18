@@ -101,7 +101,7 @@ export interface DataForTokToolInputs {
   tiktokProfileVideos: { username: string; publishedAfter?: string | undefined } & Page;
 }
 
-/** Input schemas of the five tools, matching the API's request bodies. */
+/** Input schemas for every API endpoint, matching its request body (the tools cover profile and video). */
 export const schemas: { readonly [K in ScraperName]: z.ZodType<DataForTokToolInputs[K]> } = {
   tiktokProfile: z.object({ username }),
   tiktokVideo: z.object({ url: videoUrl }),
@@ -207,8 +207,14 @@ export type DataForTokTool<K extends ScraperName = ScraperName> = Tool<
   DataForTokToolResult
 >;
 
+/**
+ * The endpoints this package exposes as tools: the ones enabled on the production API today.
+ * Comments, keyword search and profile videos will be added when the API enables them.
+ */
+export type EnabledScraper = "tiktokProfile" | "tiktokVideo";
+
 /** The tool set `createDataForTokTools` returns. */
-export type DataForTokTools = { [K in ScraperName]: DataForTokTool<K> };
+export type DataForTokTools = { [K in EnabledScraper]: DataForTokTool<K> };
 
 function scraperTool<K extends ScraperName>(
   scraper: K,
@@ -233,26 +239,14 @@ const single =
 export const tiktokProfile = single("tiktokProfile");
 /** One TikTok video or photo post by URL, short link or id. */
 export const tiktokVideo = single("tiktokVideo");
-/** Comments on a TikTok video, a page at a time. */
-export const tiktokComments = single("tiktokComments");
-/** TikTok videos matching a keyword, a page at a time. */
-export const tiktokSearch = single("tiktokSearch");
-/** A TikTok user's recent videos, a page at a time. */
-export const tiktokProfileVideos = single("tiktokProfileVideos");
 
-/**
- * All five DataForTok tools as one AI SDK tool set, sharing one client:
- * `tiktokProfile`, `tiktokVideo`, `tiktokComments`, `tiktokSearch`, `tiktokProfileVideos`.
- */
+/** Both DataForTok tools as one AI SDK tool set, sharing one client: `tiktokProfile` and `tiktokVideo`. */
 export function createDataForTokTools(options: DataForTokToolOptions = {}): DataForTokTools {
   const getClient = lazyClient(options);
   const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
   return {
     tiktokProfile: scraperTool("tiktokProfile", getClient, timeoutMs),
     tiktokVideo: scraperTool("tiktokVideo", getClient, timeoutMs),
-    tiktokComments: scraperTool("tiktokComments", getClient, timeoutMs),
-    tiktokSearch: scraperTool("tiktokSearch", getClient, timeoutMs),
-    tiktokProfileVideos: scraperTool("tiktokProfileVideos", getClient, timeoutMs),
   };
 }
 

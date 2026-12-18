@@ -22,3 +22,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npm publish --access public --provenance
+        env:
+          # Empty when trusted publishing is set up; otherwise the NPM_TOKEN repository secret.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
