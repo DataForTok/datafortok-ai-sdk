@@ -1,7 +1,7 @@
 {
   "name": "@datafortok/ai-sdk",
   "version": "0.1.1",
-  "description": "DataForTok tools for the Vercel AI SDK: public TikTok profiles, videos, comments, search and profile videos as JSON for your agents.",
+  "description": "Vercel AI SDK tools for the DataForTok TikTok API: fetch public TikTok profiles and videos as JSON from your agent. Free test keys at datafortok.com.",
   "license": "MIT",
   "author": "BSI O\u00dc <info@datafortok.com> (https://datafortok.com)",
   "homepage": "https://datafortok.com",
@@ -13,13 +13,19 @@
     "url": "https://github.com/DataForTok/datafortok-ai-sdk/issues"
   },
   "keywords": [
-    "ai",
-    "ai-sdk",
     "vercel-ai-sdk",
-    "tools",
-    "agents",
+    "ai-sdk",
+    "ai",
     "tiktok",
     "tiktok-api",
+    "tiktok-data",
+    "tiktok-scraper",
+    "ai-agents",
+    "agents",
+    "tools",
+    "social-media",
+    "influencer-marketing",
+    "api",
     "datafortok"
   ],
   "type": "module",

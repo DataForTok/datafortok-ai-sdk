@@ -1,6 +1,6 @@
 # @datafortok/ai-sdk
 
-[DataForTok](https://datafortok.com) tools for the [Vercel AI SDK](https://ai-sdk.dev). The TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
+TikTok tools for the [Vercel AI SDK](https://ai-sdk.dev) from [DataForTok](https://datafortok.com), the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
 
 Give your model two tools that return public TikTok data as JSON:
 
