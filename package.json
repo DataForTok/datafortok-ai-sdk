@@ -1,6 +1,6 @@
 {
   "name": "@datafortok/ai-sdk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Vercel AI SDK tools for the DataForTok TikTok API: fetch public TikTok profiles and videos as JSON from your agent. Free test keys at datafortok.com.",
   "license": "MIT",
   "author": "BSI O\u00dc <info@datafortok.com> (https://datafortok.com)",
