@@ -1,0 +1,49 @@
+---
+title: Vercel AI SDK
+description: "DataForTok tools for the Vercel AI SDK: give your model public TikTok profiles, videos, comments, search and profile videos as JSON with one import."
+summary: The @datafortok/ai-sdk package turns the five DataForTok endpoints into AI SDK tools. Pass them to generateText, streamText or an agent, and the model fetches public TikTok data as JSON when it needs it.
+---
+
+`@datafortok/ai-sdk` gives a [Vercel AI SDK](https://ai-sdk.dev) model five tools, one per endpoint: `tiktokProfile`, `tiktokVideo`, `tiktokComments`, `tiktokSearch` and `tiktokProfileVideos`. It builds on the [TypeScript client](/docs/typescript-client) and works with AI SDK 6 and 7.
+
+## Install
+
+```bash
+npm install @datafortok/ai-sdk ai zod
+```
+
+Set your API key. A [sandbox key](/docs/sandbox) (`sk_test_…`) returns sample data and costs nothing.
+
+```bash
+export DATAFORTOK_API_KEY=sk_live_...
+```
+
+## Use it
+
+```ts
+import { generateText, isStepCount } from "ai";
+import { createDataForTokTools } from "@datafortok/ai-sdk";
+
+const { text } = await generateText({
+  model: "openai/gpt-5-mini",
+  prompt: "How many followers does the TikTok account @tiktok have, and is it verified?",
+  tools: createDataForTokTools(),
+  stopWhen: isStepCount(3),
+});
+
+console.log(text);
+```
+
+`createDataForTokTools()` returns all five tools sharing one client. To give the model only some, import them one by one: `tools: { tiktokProfile: tiktokProfile(), tiktokVideo: tiktokVideo() }`.
+
+## Options
+
+Each factory takes `{ apiKey, baseUrl, client, fetch, timeoutMs }`. The key and base URL default to `DATAFORTOK_API_KEY` and `DATAFORTOK_BASE_URL`, then <ApiBaseUrl />. `timeoutMs` (default 120 s) is how long a tool waits for its job.
+
+## What the model gets back
+
+Each tool answers with the job's `results`, `unavailable` (set when TikTok has no data, see [jobs](/docs/jobs)), `nextCursor` for the list tools, and `creditsCharged`. When the API refuses the call, such as `insufficient_credits` or `rate_limited` (see [errors](/docs/errors)), or the job fails, the tool answers `{ error: { code, message } }` rather than throwing, so the model can say what went wrong.
+
+## Cost
+
+Every result costs 4 credits, charged only when the job succeeds, the same as calling the API directly.
