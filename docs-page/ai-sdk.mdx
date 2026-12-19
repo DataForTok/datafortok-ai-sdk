@@ -1,10 +1,10 @@
 ---
 title: Vercel AI SDK
-description: "DataForTok tools for the Vercel AI SDK: give your model public TikTok profiles, videos, comments, search and profile videos as JSON with one import."
-summary: The @datafortok/ai-sdk package turns the five DataForTok endpoints into AI SDK tools. Pass them to generateText, streamText or an agent, and the model fetches public TikTok data as JSON when it needs it.
+description: "DataForTok tools for the Vercel AI SDK: give your model public TikTok profiles and videos as JSON with one import."
+summary: The @datafortok/ai-sdk package turns the DataForTok profile and video endpoints into AI SDK tools. Pass them to generateText, streamText or an agent, and the model fetches public TikTok data as JSON when it needs it.
 ---
 
-`@datafortok/ai-sdk` gives a [Vercel AI SDK](https://ai-sdk.dev) model five tools, one per endpoint: `tiktokProfile`, `tiktokVideo`, `tiktokComments`, `tiktokSearch` and `tiktokProfileVideos`. It builds on the [TypeScript client](/docs/typescript-client) and works with AI SDK 6 and 7.
+`@datafortok/ai-sdk` gives a [Vercel AI SDK](https://ai-sdk.dev) model two tools, one per endpoint: `tiktokProfile` and `tiktokVideo`. Profile videos is live in the API and coming to this package; comments and search are coming soon. It builds on the [TypeScript client](/docs/typescript-client) and works with AI SDK 6 and 7.
 
 ## Install
 
@@ -34,7 +34,7 @@ const { text } = await generateText({
 console.log(text);
 ```
 
-`createDataForTokTools()` returns all five tools sharing one client. To give the model only some, import them one by one: `tools: { tiktokProfile: tiktokProfile(), tiktokVideo: tiktokVideo() }`.
+`createDataForTokTools()` returns both tools sharing one client. To give the model only some, import them one by one: `tools: { tiktokProfile: tiktokProfile(), tiktokVideo: tiktokVideo() }`.
 
 ## Options
 
@@ -42,8 +42,8 @@ Each factory takes `{ apiKey, baseUrl, client, fetch, timeoutMs }`. The key and 
 
 ## What the model gets back
 
-Each tool answers with the job's `results`, `unavailable` (set when TikTok has no data, see [jobs](/docs/jobs)), `nextCursor` for the list tools, and `creditsCharged`. When the API refuses the call, such as `insufficient_credits` or `rate_limited` (see [errors](/docs/errors)), or the job fails, the tool answers `{ error: { code, message } }` rather than throwing, so the model can say what went wrong.
+Each tool answers with the job's `results`, `unavailable` (set when TikTok has no data, see [jobs](/docs/jobs)), `nextCursor`, and `creditsCharged`. When the API refuses the call, such as `insufficient_credits` or `rate_limited` (see [errors](/docs/errors)), or the job fails, the tool answers `{ error: { code, message } }` rather than throwing, so the model can say what went wrong.
 
 ## Cost
 
-A profile or a video costs 4 credits; each item of a list (`tiktokComments`, `tiktokSearch`, `tiktokProfileVideos`) costs 1 credit. Charged only when the job succeeds, the same as calling the API directly.
+A profile or a video costs 2 credits, charged only when the job succeeds, the same as calling the API directly. When TikTok answers that the item has no data, the job succeeds with no results and is free.

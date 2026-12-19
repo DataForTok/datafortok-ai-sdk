@@ -33,7 +33,7 @@ function job(overrides: Record<string, unknown> = {}) {
     error: null,
     unavailable: null,
     resultCount: 1,
-    creditsCharged: 4,
+    creditsCharged: 2,
     createdAt: "2026-12-18T10:00:00.000Z",
     startedAt: "2026-12-18T10:00:00.100Z",
     finishedAt: "2026-12-18T10:00:02.000Z",
@@ -72,7 +72,7 @@ describe("tiktokProfile", () => {
       results: [SAMPLE_PROFILE],
       unavailable: null,
       nextCursor: null,
-      creditsCharged: 4,
+      creditsCharged: 2,
     });
     expect(fetch).toHaveBeenCalledTimes(1);
     const [rawUrl, init] = fetch.mock.calls[0] as unknown as [string | URL, RequestInit];

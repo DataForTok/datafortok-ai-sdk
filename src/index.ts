@@ -121,7 +121,7 @@ export const schemas: { readonly [K in ScraperName]: z.ZodType<DataForTokToolInp
 
 const COST_TAIL = ", charged only when the job succeeds; free with a sk_test_ sandbox key, which returns sample data.";
 /** Profile and video are single lookups; comments, search and a profile's videos are lists, priced per item. */
-const COST = ` Costs 4 credits per result${COST_TAIL}`;
+const COST = ` Costs 2 credits per result${COST_TAIL}`;
 const LIST_COST = ` Costs 1 credit per result${COST_TAIL}`;
 
 /** Tool descriptions, the same as the API catalog's. */
@@ -138,7 +138,7 @@ export const descriptions: Record<ScraperName, string> = {
     "Public TikTok videos matching a keyword, in TikTok's search order, each with the same fields as a video detail." +
     LIST_COST,
   tiktokProfileVideos:
-    "A TikTok user's most recent public videos: pinned videos first, then newest first, each with the same fields as a video detail." +
+    "A TikTok user's public videos, newest first, each with the same fields as a video detail; pinned videos are marked where they fall in that order." +
     LIST_COST,
 };
 
@@ -210,8 +210,8 @@ export type DataForTokTool<K extends ScraperName = ScraperName> = Tool<
 >;
 
 /**
- * The endpoints this package exposes as tools: the ones enabled on the production API today.
- * Comments, keyword search and profile videos will be added when the API enables them.
+ * The endpoints this package exposes as tools: profile and video. The API's profile videos endpoint is
+ * live and coming to this package; comments and keyword search follow when the API enables them.
  */
 export type EnabledScraper = "tiktokProfile" | "tiktokVideo";
 

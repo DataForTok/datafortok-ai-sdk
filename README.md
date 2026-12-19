@@ -1,8 +1,8 @@
 # @datafortok/ai-sdk
 
-TikTok tools for the [Vercel AI SDK](https://ai-sdk.dev) from [DataForTok](https://datafortok.com), the TikTok data API built for AI agents: public data only, no TikTok login, pay per result.
+TikTok tools for the [Vercel AI SDK](https://ai-sdk.dev) from [DataForTok](https://datafortok.com): public TikTok data for AI agents, with a spending cap you can set on every key and a reason for every empty result.
 
-Give your model two tools that return public TikTok data as JSON:
+Give your model two tools that return public TikTok data as JSON. This package covers profile and video; the API's profile videos endpoint (`POST /v1/tiktok/profile-videos`) is live and coming to this package.
 
 | Tool | What it returns |
 |---|---|
@@ -19,7 +19,7 @@ Works with AI SDK 6 and 7, zod 3.25+ or 4, Node 20.3+.
 
 ## Get an API key
 
-Sign up at [datafortok.com/signup](https://datafortok.com/signup). Every account gets 400 free credits, enough for 100 profiles, once you confirm your email address; no card is needed. A free `sk_test_…` sandbox key returns sample data in the live shape and costs nothing.
+Sign up at [datafortok.com/signup](https://datafortok.com/signup). Every account gets 200 free credits, enough for 100 profiles, once you confirm your email address; no card is needed. A free `sk_test_…` sandbox key returns sample data in the live shape and costs nothing.
 
 ```bash
 export DATAFORTOK_API_KEY=sk_live_...
@@ -82,7 +82,7 @@ The key is read when a tool first runs, so creating the tools never throws; a mi
 {
   results: [...],        // one profile or one video
   unavailable: null,     // or { reason: "not_found" | "private", message } when TikTok has no data
-  creditsCharged: 4,
+  creditsCharged: 2,
 }
 ```
 
@@ -90,7 +90,7 @@ When the API refuses a call (for example `insufficient_credits` or `rate_limited
 
 ## Cost
 
-4 credits per result, charged only when a job succeeds. Failed jobs cost nothing. Prices: [datafortok.com/pricing](https://datafortok.com/pricing).
+2 credits per profile or video, charged only when a job succeeds. When TikTok answers that the item has no data (`not_found`, `private`), the job succeeds with no results and is free. Failed jobs cost nothing. Prices: [datafortok.com/pricing](https://datafortok.com/pricing).
 
 ## Links
 
