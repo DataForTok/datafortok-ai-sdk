@@ -119,8 +119,10 @@ export const schemas: { readonly [K in ScraperName]: z.ZodType<DataForTokToolInp
   tiktokProfileVideos: z.object({ username, limit, cursor, publishedAfter: after("videos published") }),
 };
 
-const COST =
-  " Costs 4 credits per result, charged only when the job succeeds; free with a sk_test_ sandbox key, which returns sample data.";
+const COST_TAIL = ", charged only when the job succeeds; free with a sk_test_ sandbox key, which returns sample data.";
+/** Profile and video are single lookups; comments, search and a profile's videos are lists, priced per item. */
+const COST = ` Costs 4 credits per result${COST_TAIL}`;
+const LIST_COST = ` Costs 1 credit per result${COST_TAIL}`;
 
 /** Tool descriptions, the same as the API catalog's. */
 export const descriptions: Record<ScraperName, string> = {
@@ -131,13 +133,13 @@ export const descriptions: Record<ScraperName, string> = {
     COST,
   tiktokComments:
     "Top-level comments on a public TikTok video, in TikTok's order: text, author, likes, reply count and whether the creator liked it." +
-    COST,
+    LIST_COST,
   tiktokSearch:
     "Public TikTok videos matching a keyword, in TikTok's search order, each with the same fields as a video detail." +
-    COST,
+    LIST_COST,
   tiktokProfileVideos:
     "A TikTok user's most recent public videos: pinned videos first, then newest first, each with the same fields as a video detail." +
-    COST,
+    LIST_COST,
 };
 
 function env(name: string): string | undefined {
