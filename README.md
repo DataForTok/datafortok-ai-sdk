@@ -2,6 +2,8 @@
 
 TikTok tools for the [Vercel AI SDK](https://ai-sdk.dev) from [DataForTok](https://datafortok.com): public TikTok data for AI agents, with a spending cap you can set on every key and a reason for every empty result.
 
+**Live today: profile, video, profile videos. Coming soon: comments, search.** [datafortok.com](https://datafortok.com) · [Docs](https://datafortok.com/docs) · [Pricing](https://datafortok.com/pricing)
+
 Give your model two tools that return public TikTok data as JSON. This package covers profile and video; the API's profile videos endpoint (`POST /v1/tiktok/profile-videos`) is live and coming to this package.
 
 | Tool | What it returns |
